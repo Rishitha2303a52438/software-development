@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMart - Functional Online Grocery Store</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for smooth transitions and modern feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .product-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+        }
+        /* Sticky element for the cart on desktop */
+        .cart-sticky {
+            top: 6rem; /* Below the header */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header Section (Sticky) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <span class="text-3xl font-extrabold text-green-600">QuickMart</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-lg mx-4 hidden lg:block">
+                    <input type="search" placeholder="Search for products, brands & categories..." class="w-full p-3 border border-gray-300 rounded-xl focus:ring-green-500 focus:border-green-500 shadow-sm">
+                </div>
+
+                <!-- Action Icons -->
+                <nav class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-green-600 hidden md:block">Offers</a>
+                    <!-- Cart Icon (Opens the modal) -->
+                    <button id="cart-icon" class="flex items-center text-gray-600 hover:text-green-600 relative p-2 rounded-full hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                    </button>
+                    <a href="#" class="text-gray-600 hover:text-green-600 p-2">👤</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-r from-green-500 to-green-700 text-white rounded-2xl overflow-hidden mb-8 shadow-2xl">
+            <div class="p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-3/5 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-black mb-3 leading-tight">Groceries in Minutes!</h1>
+                    <p class="text-xl opacity-90 mb-6">Freshness at your doorstep. Use code **NEWUSER** for 50% OFF.</p>
+                </div>
+                <!-- Placeholder Illustration -->
+                <img src="https://placehold.co/300x200/a7f3d0/065f46?text=Ultra+Fast+Delivery" alt="Delivery illustration" class="mt-6 md:mt-0 md:w-2/5 object-cover rounded-xl hidden sm:block shadow-lg">
+            </div>
+        </section>
+
+        <!-- Main Content Grid: Products and Sidebar -->
+        <div class="grid lg:grid-cols-4 gap-8">
+            
+            <!-- Product Listing Area (3/4 width on desktop) -->
+            <div class="lg:col-span-3">
+
+                <!-- 2. Product Categories Section -->
+                <section class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Shop by Category</h2>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3">
+                        <!-- Categories with descriptive images (Simplified for brevity) -->
+                        <div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:bg-green-50 transition cursor-pointer">
+                            <img src="https://placehold.co/60x60/84cc16/ffffff?text=F%26V" alt="Fruits & Vegetables" class="w-12 h-12 rounded-full mb-1 object-cover">
+                            <span class="text-xs font-medium text-center">Fruits & Veg</span>
+                        </div>
+                        <div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:bg-green-50 transition cursor-pointer">
+                            <img src="https://placehold.co/60x60/3b82f6/ffffff?text=Dairy" alt="Dairy & Bakery" class="w-12 h-12 rounded-full mb-1 object-cover">
+                            <span class="text-xs font-medium text-center">Dairy & Bakery</span>
+                        </div>
+                        <div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:bg-green-50 transition cursor-pointer">
+                            <img src="https://placehold.co/60x60/f97316/ffffff?text=Snacks" alt="Snacks" class="w-12 h-12 rounded-full mb-1 object-cover">
+                            <span class="text-xs font-medium text-center">Snacks</span>
+                        </div>
+                        <div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:bg-green-50 transition cursor-pointer">
+                            <img src="https://placehold.co/60x60/ec4899/ffffff?text=Home" alt="Household" class="w-12 h-12 rounded-full mb-1 object-cover">
+                            <span class="text-xs font-medium text-center">Household</span>
+                        </div>
+                        <div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:bg-green-50 transition cursor-pointer">
+                            <img src="https://placehold.co/60x60/ca8a04/ffffff?text=Staples" alt="Staples" class="w-12 h-12 rounded-full mb-1 object-cover">
+                            <span class="text-xs font-medium text-center">Staples</span>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 3. Product Listings Section - RENDERED BY JAVASCRIPT -->
+                <section class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">All Groceries (Interactive)</h2>
+                    <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                        <!-- Products will be injected here by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4. Cart Sidebar/Summary (Sticky on desktop, hidden on mobile) -->
+            <aside class="lg:col-span-1 hidden lg:block">
+                <div class="cart-sticky sticky bg-white p-6 rounded-2xl shadow-2xl border border-gray-100">
+                    <h3 class="text-2xl font-black text-gray-800 mb-4 border-b pb-3">🛒 My Cart</h3>
+                    
+                    <div id="cart-items-list" class="space-y-4 min-h-[100px] border-b pb-4 mb-4">
+                        <!-- Cart items will be rendered here -->
+                        <p class="text-gray-500 text-sm">Your cart is empty. Add some items!</p>
+                    </div>
+                    
+                    <!-- Cart Totals -->
+                    <div id="cart-totals" class="space-y-2">
+                        <div class="flex justify-between text-gray-600 text-sm">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 text-sm">
+                            <span>Discount:</span>
+                            <span id="discount">- ₹0</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-gray-800 border-t pt-2">
+                            <span>Total Payable:</span>
+                            <span id="total-payable" class="text-green-600 text-xl">₹0</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-6 bg-green-600 text-white py-3 rounded-xl font-semibold text-lg hover:bg-green-700 transition duration-150 shadow-lg" onclick="alert('Proceeding to a simulated checkout. Total: ' + document.getElementById('total-payable').textContent)">
+                        Proceed to Checkout
+                    </button>
+                    <p class="text-xs text-center text-gray-400 mt-3">Free delivery over ₹500</p>
+                </div>
+            </aside>
+        </div>
+        
+        <!-- Mobile Fixed Cart Button -->
+        <div id="mobile-cart-bar" class="fixed bottom-0 left-0 right-0 lg:hidden bg-green-600 text-white p-3 shadow-2xl z-40 flex justify-between items-center transition duration-300 transform translate-y-full opacity-0">
+            <div>
+                <span id="mobile-cart-items-count" class="font-bold text-sm">0 Items</span>
+                <span class="mx-2">|</span>
+                <span id="mobile-cart-total" class="font-extrabold text-xl">₹0</span>
+            </div>
+            <!-- THIS BUTTON NOW TRIGGERS THE MODAL -->
+            <button class="bg-white text-green-700 px-4 py-1.5 rounded-full font-bold hover:bg-gray-100" onclick="document.getElementById('mobile-cart-bar').dispatchEvent(new Event('viewCartClick'))">
+                View Cart →
+            </button>
+        </div>
+
+    </main>
+    
+    <!-- Cart Modal Structure (Hidden by default, shown by JavaScript) -->
+    <div id="cart-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-[100] hidden items-center justify-center transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-6 w-11/12 max-w-lg shadow-2xl transform transition-transform duration-300 scale-95">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h4 class="text-2xl font-bold text-gray-800">Your Shopping Cart</h4>
+                <button id="close-cart-modal" class="text-gray-500 hover:text-gray-700 text-3xl font-light leading-none">&times;</button>
+            </div>
+            <div id="modal-cart-content" class="max-h-96 overflow-y-auto space-y-4 mb-4">
+                <!-- Cart details will be injected here -->
+            </div>
+            <div id="modal-cart-summary" class="border-t pt-3 space-y-2">
+                <!-- Totals will be injected here -->
+            </div>
+            <button class="w-full mt-6 bg-green-600 text-white py-3 rounded-xl font-semibold text-lg hover:bg-green-700 transition duration-150 shadow-lg" onclick="document.getElementById('close-cart-modal').click(); alert('Proceeding to a simulated checkout from modal.')">
+                Checkout Now
+            </button>
+        </div>
+    </div>
+
+
+    <!-- JavaScript for Product and Cart Logic -->
+    <script>
+        // Use a non-alert message for checkout simulation (as alerts are forbidden)
+        function alert(message) {
+            console.log("Simulated Alert/Message Box:", message);
+            const modal = document.getElementById('cart-modal');
+            const contentContainer = document.getElementById('modal-cart-content');
+            contentContainer.innerHTML = `<p class="text-center text-lg text-green-600 font-semibold py-4">${message}</p>`;
+            document.getElementById('close-cart-modal').click();
+            // Re-open a temporary modal for the alert text, if desired, but for simplicity, we use console.log
+        }
+
+
+        // Set up the product catalog (using descriptive placeholders)
+        const products = [
+            { id: 1, name: "Premium Basmati Rice", price: 699, originalPrice: 999, unit: "5kg Bag", imageText: "RICE", color: "f0f0f0/6b4221", discount: "30% OFF", category: "Staples" },
+            { id: 2, name: "Full Cream Milk", price: 68, originalPrice: 68, unit: "1 Liter Carton", imageText: "MILK", color: "ADD8E6/000000", category: "Dairy" },
+            { id: 3, name: "Large White Eggs", price: 90, originalPrice: 90, unit: "Dozen", imageText: "EGGS", color: "fff5e6/8b5c20", discount: "BOGO", category: "Dairy" },
+            { id: 4, name: "Fresh Potatoes", price: 42, originalPrice: 50, unit: "1kg Bag", imageText: "POTATO", color: "c09b7c/ffffff", discount: "15% OFF", category: "F&V" },
+            { id: 5, name: "Cola Soft Drink", price: 110, originalPrice: 110, unit: "2 Liters", imageText: "COLA", color: "b02020/ffffff", category: "Beverages" },
+            { id: 6, name: "Salted Potato Chips", price: 75, originalPrice: 100, unit: "Large Pack", imageText: "CHIPS", color: "e0c679/4b3c10", discount: "25% OFF", category: "Snacks" },
+            { id: 7, name: "Dishwashing Liquid", price: 85, originalPrice: 85, unit: "500ml Bottle", imageText: "DISHWASH", color: "4ade80/000000", category: "Household" },
+            { id: 8, name: "Anti-dandruff Shampoo", price: 250, originalPrice: 265, unit: "370ml", imageText: "SHAMPOO", color: "8b5cf6/ffffff", discount: "5% OFF", category: "Care" },
+            { id: 9, name: "Whole Wheat Bread", price: 45, originalPrice: 45, unit: "400g Loaf", imageText: "BREAD", color: "d4a373/333333", category: "Dairy" },
+            { id: 10, name: "Robusta Bananas", price: 50, originalPrice: 50, unit: "1kg", imageText: "BANANAS", color: "facc15/000000", discount: "Best Seller", category: "F&V" },
+            { id: 11, name: "Black Tea Powder", price: 160, originalPrice: 200, unit: "500g", imageText: "TEA", color: "78350f/ffffff", discount: "20% OFF", category: "Staples" },
+            { id: 12, name: "Frozen Green Peas", price: 70, originalPrice: 70, unit: "500g Packet", imageText: "PEAS", color: "10b981/ffffff", category: "Frozen" },
+            { id: 13, name: "Toilet Cleaner", price: 120, originalPrice: 120, unit: "1 Liter", imageText: "CLEANER", color: "6366f1/ffffff", category: "Household" },
+            { id: 14, name: "Tomato Ketchup", price: 150, originalPrice: 175, unit: "1kg", imageText: "KETCHUP", color: "ef4444/ffffff", discount: "15% OFF", category: "Snacks" },
+            { id: 15, name: "Instant Noodles", price: 15, originalPrice: 15, unit: "70g Pkt", imageText: "NOODLES", color: "fb923c/000000", category: "Ready" },
+            { id: 16, name: "Mineral Water", price: 20, originalPrice: 20, unit: "1 Liter", imageText: "WATER", color: "bfdbfe/000000", category: "Beverages" }
+        ];
+
+        let cart = []; // Array of { id, quantity, price }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+            
+            // Event listeners for the new modal functionality
+            // This catches the custom event dispatched by the mobile button's onclick
+            document.getElementById('mobile-cart-bar').addEventListener('viewCartClick', openCartModal);
+            
+            // Also make the header cart icon work
+            document.getElementById('cart-icon').addEventListener('click', openCartModal); 
+            
+            document.getElementById('close-cart-modal').addEventListener('click', closeCartModal);
+            
+            // Close modal if background is clicked
+            document.getElementById('cart-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'cart-modal') {
+                    closeCartModal();
+                }
+            });
+        });
+
+        // --- Core Rendering Functions ---
+
+        function renderProducts() {
+            const listContainer = document.getElementById('product-list');
+            listContainer.innerHTML = ''; // Clear existing content
+
+            products.forEach(product => {
+                const cartItem = cart.find(item => item.id === product.id);
+                const currentQuantity = cartItem ? cartItem.quantity : 0;
+
+                const discountTag = product.discount ?
+                    `<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full z-10">${product.discount}</span>` : '';
+
+                // Logic for the Add/Quantity Button
+                const buttonHtml = currentQuantity === 0
+                    ? `<button data-id="${product.id}" class="add-to-cart-btn w-full bg-green-600 text-white text-sm font-medium px-3 py-1.5 rounded-full hover:bg-green-700 transition duration-150">Add +</button>`
+                    : `<div class="flex items-center justify-between w-full">
+                           <button data-id="${product.id}" data-action="decrease" class="update-cart-btn bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-l-xl hover:bg-gray-300 transition duration-150 text-lg">-</button>
+                           <span class="flex-1 text-center font-bold text-green-600">${currentQuantity}</span>
+                           <button data-id="${product.id}" data-action="increase" class="update-cart-btn bg-green-600 text-white font-bold px-3 py-1 rounded-r-xl hover:bg-green-700 transition duration-150 text-lg">+</button>
+                       </div>`;
+
+                const productHtml = `
+                    <div class="product-card bg-white p-4 rounded-xl shadow-md relative">
+                        ${discountTag}
+                        <img src="https://placehold.co/200x150/${product.color}?text=${product.imageText.replace(/ /g, '+')}" alt="${product.name}" class="product-image w-full h-32 object-contain mb-3 rounded-lg">
+                        <h3 class="text-sm font-semibold mb-1 truncate">${product.name}</h3>
+                        <p class="text-xs text-gray-500 mb-2">${product.unit}</p>
+                        <div class="flex flex-col items-start justify-between">
+                            <div class="mb-3">
+                                <span class="text-lg font-bold text-gray-800">₹${product.price}</span>
+                                ${product.originalPrice > product.price ? `<span class="text-xs text-red-500 line-through ml-2">₹${product.originalPrice}</span>` : ''}
+                            </div>
+                            ${buttonHtml}
+                        </div>
+                    </div>
+                `;
+                listContainer.insertAdjacentHTML('beforeend', productHtml);
+            });
+
+            // Re-attach event listeners after rendering
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => updateCart(parseInt(e.target.dataset.id), 'increase'));
+            });
+            document.querySelectorAll('.update-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => updateCart(parseInt(e.target.dataset.id), e.target.dataset.action));
+            });
+        }
+
+        function renderCart() {
+            const cartList = document.getElementById('cart-items-list');
+            const subtotalEl = document.getElementById('subtotal');
+            const discountEl = document.getElementById('discount');
+            const totalPayableEl = document.getElementById('total-payable');
+            const cartCountEl = document.getElementById('cart-count');
+            const mobileBar = document.getElementById('mobile-cart-bar');
+            const mobileCountEl = document.getElementById('mobile-cart-items-count');
+            const mobileTotalEl = document.getElementById('mobile-cart-total');
+
+            cartList.innerHTML = '';
+            let subtotal = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<p class="text-gray-500 text-sm">Your cart is empty. Add some items!</p>';
+            } else {
+                cart.forEach(item => {
+                    const product = products.find(p => p.id === item.id);
+                    const itemTotal = item.quantity * product.price;
+                    subtotal += itemTotal;
+                    totalItems += item.quantity;
+                    
+                    const cartItemHtml = `
+                        <div class="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                            <span class="text-gray-800">${product.name} (x${item.quantity})</span>
+                            <span class="font-semibold">₹${itemTotal}</span>
+                        </div>
+                    `;
+                    cartList.insertAdjacentHTML('beforeend', cartItemHtml);
+                });
+            }
+
+            // Simple Discount Logic: 10% off for orders over 1000
+            const discountRate = subtotal > 1000 ? 0.10 : 0;
+            const discountAmount = Math.round(subtotal * discountRate);
+            const totalPayable = subtotal - discountAmount;
+
+            // Update Totals
+            subtotalEl.textContent = `₹${subtotal}`;
+            discountEl.textContent = `- ₹${discountAmount}`;
+            totalPayableEl.textContent = `₹${totalPayable}`;
+            cartCountEl.textContent = totalItems;
+
+            // Update Mobile Bar visibility and content
+            mobileCountEl.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'}`;
+            mobileTotalEl.textContent = `₹${totalPayable}`;
+            
+            if (totalItems > 0) {
+                mobileBar.classList.remove('translate-y-full', 'opacity-0');
+                mobileBar.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                mobileBar.classList.remove('translate-y-0', 'opacity-100');
+                mobileBar.classList.add('translate-y-full', 'opacity-0');
+            }
+
+            // Re-render the product list to update buttons
+            renderProducts(); 
+        }
+
+        // --- Cart Logic ---
+
+        function updateCart(productId, action) {
+            const existingIndex = cart.findIndex(item => item.id === productId);
+
+            if (action === 'increase') {
+                if (existingIndex > -1) {
+                    cart[existingIndex].quantity += 1;
+                } else {
+                    // Item added for the first time
+                    cart.push({ id: productId, quantity: 1 });
+                }
+            } else if (action === 'decrease' && existingIndex > -1) {
+                cart[existingIndex].quantity -= 1;
+                // Remove item if quantity drops to zero
+                if (cart[existingIndex].quantity <= 0) {
+                    cart.splice(existingIndex, 1);
+                }
+            }
+
+            // Update the UI
+            renderCart();
+        }
+
+        // --- Modal Cart Details Display (Working View Cart) ---
+        function openCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const contentContainer = document.getElementById('modal-cart-content');
+            const summaryContainer = document.getElementById('modal-cart-summary');
+            
+            // Calculate totals first (same logic as renderCart)
+            let subtotal = 0;
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.id);
+                subtotal += item.quantity * product.price;
+            });
+
+            const discountRate = subtotal > 1000 ? 0.10 : 0;
+            const discountAmount = Math.round(subtotal * discountRate);
+            const totalPayable = subtotal - discountAmount;
+
+            // 1. Build Item List Content
+            if (cart.length === 0) {
+                contentContainer.innerHTML = '<p class="text-center text-gray-500 py-10">Your cart is empty. Time to fill it up with freshness!</p>';
+            } else {
+                contentContainer.innerHTML = cart.map(item => {
+                    const product = products.find(p => p.id === item.id);
+                    const itemTotal = item.quantity * product.price;
+                    return `
+                        <div class="flex justify-between items-center p-2 rounded-lg bg-gray-50 border border-gray-100">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-lg font-bold text-green-600">${item.quantity}x</span>
+                                <span class="text-gray-800 font-medium">${product.name}</span>
+                            </div>
+                            <span class="font-semibold text-gray-700">₹${itemTotal}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Build Summary Content
+            summaryContainer.innerHTML = `
+                <div class="flex justify-between text-gray-600 text-sm">
+                    <span>Subtotal:</span>
+                    <span>₹${subtotal}</span>
+                </div>
+                <div class="flex justify-between text-gray-600 text-sm">
+                    <span>Discount (10% over ₹1000):</span>
+                    <span class="text-red-500">- ₹${discountAmount}</span>
+                </div>
+                <div class="flex justify-between text-xl font-extrabold text-gray-800 border-t pt-2">
+                    <span>Total Payable:</span>
+                    <span class="text-green-600">₹${totalPayable}</span>
+                </div>
+            `;
+
+            // 3. Display Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Function to close modal
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+    </script>
+
+    <!-- 5. Footer Section -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <p class="text-center text-sm text-gray-500">
+                &copy; 2025 QuickMart. Functional E-commerce Prototype.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
